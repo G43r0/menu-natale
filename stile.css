@@ -1,0 +1,42 @@
+@font-face { font-family: Marcellus; src: url(font/marcellus.woff2) format("woff2"); font-display: swap; }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: #0d0f0c; color: #fff6e6; }
+body { --u: min(1vw, .6vh); font-family: Marcellus, Georgia, serif; -webkit-font-smoothing: antialiased; }
+ul { list-style: none; }
+
+/* pagina semplice, se il telefono blocca gli script */
+section { padding: 32px 24px; text-align: center; }
+h1 { font-weight: 400; font-size: calc(var(--u) * 15); line-height: .98; letter-spacing: -.02em; }
+h2 { font-weight: 400; font-size: calc(var(--u) * 11.5); line-height: 1.05; letter-spacing: -.01em; margin-bottom: calc(var(--u) * 7); }
+li { font-size: calc(var(--u) * 6.6); line-height: 1.24; text-wrap: balance; }
+li + li { margin-top: calc(var(--u) * 5); }
+
+/* versione con l'albero */
+.viva { scroll-snap-type: y mandatory; scrollbar-width: none; overscroll-behavior: none; }
+.viva::-webkit-scrollbar { display: none; }
+.viva section { height: 100vh; height: 100svh; padding: 0; scroll-snap-align: start; scroll-snap-stop: always; }
+
+.telaio { position: fixed; top: 0; left: 0; right: 0; margin: auto; width: min(100vw, 60vh); height: 100vh; height: 100lvh; overflow: hidden; background: #0d0f0c; }
+.quadro { position: absolute; }
+.quadro img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; visibility: hidden; transform-origin: 0 0; }
+.quadro img:first-child { visibility: visible; }
+.telaio canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.telaio canvas, .velo, .testo { opacity: 0; transition: opacity .3s ease-out; }
+.telaio canvas.su, .velo.su, .testo.su { opacity: 1; transition: opacity .7s ease-out; }
+.velo { position: absolute; inset: 0; pointer-events: none; }
+.velo.basso { background: linear-gradient(to top, rgba(7, 8, 6, .92) 0, rgba(7, 8, 6, .74) 11%, rgba(7, 8, 6, 0) 25%); }
+.velo.alto { background: linear-gradient(to bottom, rgba(5, 7, 5, .74) 0, rgba(5, 7, 5, .62) 38%, rgba(5, 7, 5, 0) 66%); }
+
+.testo { position: absolute; left: 0; right: 0; pointer-events: none; }
+.testo.titolo { bottom: calc(100lvh - 100svh + 18px + env(safe-area-inset-bottom)); text-align: center; }
+.testo.titolo h1 { font-size: calc(var(--u) * 12.6); white-space: nowrap; }
+.testo.titolo p { margin-top: 7px; font-size: 18px; color: #f3cf96; }
+.testo.piatti { top: 13svh; padding: 0 calc(var(--u) * 8); text-align: center; text-shadow: 0 1px 12px rgba(0, 0, 0, .75); }
+
+.telaio button { position: absolute; font: 400 17px/1 Marcellus, Georgia, serif; color: #fff6e6; background: none; border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.pallina { transition: opacity .3s; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; border-radius: 40px; }
+.pallina span { white-space: nowrap; padding: 7px 13px 8px; border-radius: 17px; background: rgba(12, 15, 11, .80); }
+.telaio .torna { top: calc(14px + env(safe-area-inset-top)); left: 14px; min-height: 44px; padding: 0 18px; border-radius: 22px; background: rgba(12, 15, 11, .72); transition: opacity .3s; }
+.telaio [inert] { opacity: 0; pointer-events: none; }
+.telaio button:focus-visible { outline: 3px solid #f3cf96; outline-offset: 2px; }

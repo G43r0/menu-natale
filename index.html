@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0d0f0c">
+<title>Menù di Natale</title>
+<link rel="preload" href="font/marcellus.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="foto/albero.webp" as="image">
+<link rel="stylesheet" href="stile.css">
+</head>
+<body>
+
+<!-- PER MODIFICARE IL MENU
+     Ogni piatto è una riga <li>...</li>: cancellala per toglierlo, copiala per aggiungerne uno.
+     Il nome tra virgolette dopo data-pallina è quello scritto sulla pallina e in cima ai piatti.
+     Le palline sull'albero sono quattro: si possono cambiare nome e piatti, non aggiungerne una quinta. -->
+<main>
+
+  <section class="copertina">
+    <h1>Menù di Natale</h1>
+    <p>Tocca una pallina</p>
+  </section>
+
+  <section data-pallina="Antipasti">
+    <ul>
+      <li>Gli antipasti di Donatella</li>
+      <li>Pettole fritte</li>
+    </ul>
+  </section>
+
+  <section data-pallina="Primi">
+    <ul>
+      <li>Risotto alla crema di scampi</li>
+      <li>Calamarata con pesce spada, gamberoni e pachino</li>
+    </ul>
+  </section>
+
+  <section data-pallina="Secondi">
+    <ul>
+      <li>Bruschetta ai calamari</li>
+      <li>Scampi alla brace</li>
+      <li>Insalatina di campo</li>
+    </ul>
+  </section>
+
+  <section data-pallina="Frutta e dolci">
+    <ul>
+      <li>Frutta</li>
+      <li>Dolci natalizi</li>
+    </ul>
+  </section>
+
+</main>
+
+<script src="volo.js"></script>
+</body>
+</html>
