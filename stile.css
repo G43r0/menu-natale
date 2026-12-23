@@ -22,9 +22,9 @@ li + li { margin-top: calc(var(--u) * 5); }
 .quadro img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; visibility: hidden; transform-origin: 0 0; }
 .quadro img.su { visibility: visible; }
 .telaio canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.telaio .volo { visibility: hidden; }
-.telaio .volo.su { visibility: visible; }
-.neve, .velo, .testo { opacity: 0; transition: opacity .3s ease-out; }
+.telaio .volo { opacity: 0; visibility: hidden; transition: opacity .3s, visibility 0s .3s; } /* a volo finito sfuma sulla foto ferma */
+.telaio .volo.su { opacity: 1; visibility: visible; transition: none; }
+.neve, .velo, .testo { opacity: 0; will-change: opacity; transition: opacity .3s ease-out; }
 .neve.su, .velo.su, .testo.su { opacity: 1; transition: opacity .7s ease-out; }
 .velo { position: absolute; inset: 0; pointer-events: none; }
 .velo.basso { background: linear-gradient(to top, rgba(7, 8, 6, .92) 0, rgba(7, 8, 6, .74) 11%, rgba(7, 8, 6, 0) 25%); }
