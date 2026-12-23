@@ -20,10 +20,12 @@ li + li { margin-top: calc(var(--u) * 5); }
 .telaio { position: fixed; top: 0; left: 0; right: 0; margin: auto; width: min(100vw, 60vh); height: 100vh; height: 100lvh; overflow: hidden; background: #0d0f0c; }
 .quadro { position: absolute; z-index: 0; isolation: isolate; } /* le foto restano sempre sotto ai testi */
 .quadro img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; visibility: hidden; transform-origin: 0 0; }
-.quadro img:first-child { visibility: visible; }
+.quadro img.su { visibility: visible; }
 .telaio canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.telaio canvas, .velo, .testo { opacity: 0; transition: opacity .3s ease-out; }
-.telaio canvas.su, .velo.su, .testo.su { opacity: 1; transition: opacity .7s ease-out; }
+.telaio .volo { visibility: hidden; }
+.telaio .volo.su { visibility: visible; }
+.neve, .velo, .testo { opacity: 0; transition: opacity .3s ease-out; }
+.neve.su, .velo.su, .testo.su { opacity: 1; transition: opacity .7s ease-out; }
 .velo { position: absolute; inset: 0; pointer-events: none; }
 .velo.basso { background: linear-gradient(to top, rgba(7, 8, 6, .92) 0, rgba(7, 8, 6, .74) 11%, rgba(7, 8, 6, 0) 25%); }
 .velo.alto { background: linear-gradient(to bottom, rgba(5, 7, 5, .74) 0, rgba(5, 7, 5, .62) 38%, rgba(5, 7, 5, 0) 66%); }

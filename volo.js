@@ -2,13 +2,8 @@
 (() => {
   'use strict';
   const LARG = 1080, ALT = 2340;                       // proporzioni delle foto
-  const ANCORE = [
-    [[0.60293, 0.37316, 0.0205], [0.5421, 0.45504, 0.03656], [0.51445, 0.49421, 0.06163], [0.50371, 0.51572, 0.10206], [0.5, 0.53392, 0.16961], [0.5, 0.54879, 0.20526], [0.5, 0.58198, 0.25091], [0.5, 0.62014, 0.29508], [0.5, 0.64554, 0.3199]],
-    [[0.32568, 0.49449, 0.02095], [0.42865, 0.50472, 0.03655], [0.47552, 0.51124, 0.06162], [0.49372, 0.52008, 0.10205], [0.5, 0.53392, 0.16961], [0.5, 0.54879, 0.20526], [0.5, 0.58198, 0.25091], [0.5, 0.62014, 0.29508], [0.5, 0.64554, 0.3199]],
-    [[0.69569, 0.60488, 0.02148], [0.57997, 0.54994, 0.03649], [0.52747, 0.52673, 0.06157], [0.50705, 0.52405, 0.10203], [0.5, 0.53392, 0.16961], [0.5, 0.54879, 0.20526], [0.5, 0.58198, 0.25091], [0.5, 0.62014, 0.29508], [0.5, 0.64554, 0.3199]],
-    [[0.35345, 0.72725, 0.0222], [0.44038, 0.60001, 0.03639], [0.47945, 0.5439, 0.06148], [0.49472, 0.52846, 0.10201], [0.5, 0.53392, 0.16961], [0.5, 0.54879, 0.20526], [0.5, 0.58198, 0.25091], [0.5, 0.62014, 0.29508], [0.5, 0.64554, 0.3199]]
-  ];                          // dove sta il paesino in ogni foto: serve a farle combaciare durante lo zoom
-  const PALLE = [[.6038, .3683, .0894], [.3243, .4905, .0916], [.6973, .6017, .0941], [.3522, .725, .0974]]; // x, y, raggio di ogni pallina nella foto
+  const PERCORSO = /*PERCORSO*/{"tappe":[0.0,0.08754,0.15242,0.21082,0.26538,0.31725,0.36707,0.41524,0.46206,0.50771,0.55236,0.59613,0.6391,0.68136,0.72298,0.76401,0.80449,0.84447,0.88398,0.92305,0.96172,1.0],"foto":[[[0.60232,0.37939,0.01834],[0.5902,0.38338,0.02609],[0.57056,0.39028,0.03383],[0.55017,0.40402,0.04267],[0.53208,0.43446,0.05297],[0.51779,0.47721,0.0651],[0.50775,0.51038,0.07932],[0.50174,0.52752,0.09572],[0.49904,0.53279,0.11439],[0.49864,0.53535,0.1355],[0.49888,0.53984,0.1591],[0.49922,0.54799,0.18448],[0.49981,0.57167,0.20903],[0.5001,0.6058,0.22971],[0.50005,0.64279,0.24547],[0.5,0.67636,0.25814],[0.5,0.69202,0.27034],[0.5,0.68711,0.28162],[0.5,0.66931,0.29155],[0.5,0.65036,0.30074],[0.5,0.64059,0.31003],[0.5,0.64554,0.3199]],[[0.3271,0.50007,0.0187],[0.34755,0.48986,0.02656],[0.38067,0.47367,0.03443],[0.41512,0.46338,0.04345],[0.44571,0.47254,0.05394],[0.46991,0.49853,0.06618],[0.48691,0.51986,0.08043],[0.4971,0.52985,0.0968],[0.50166,0.53189,0.11545],[0.50233,0.53395,0.13658],[0.50192,0.53871,0.16021],[0.50133,0.54726,0.18554],[0.50033,0.57155,0.20987],[0.49983,0.60586,0.23024],[0.49992,0.6426,0.24575],[0.5,0.676,0.25825],[0.5,0.69172,0.2704],[0.5,0.68697,0.28166],[0.5,0.66931,0.29159],[0.5,0.65042,0.30077],[0.5,0.64064,0.31005],[0.5,0.64554,0.3199]],[[0.69379,0.60948,0.01915],[0.67083,0.58634,0.0271],[0.63369,0.5492,0.03503],[0.5951,0.51716,0.04416],[0.56081,0.50703,0.05478],[0.53366,0.5178,0.06712],[0.51461,0.5284,0.08138],[0.50321,0.53191,0.09775],[0.49811,0.53102,0.11641],[0.49737,0.53265,0.13758],[0.49784,0.53767,0.16123],[0.4985,0.54658,0.18652],[0.49962,0.57143,0.21065],[0.50019,0.6059,0.23073],[0.50009,0.64242,0.246],[0.5,0.67567,0.25836],[0.5,0.69144,0.27044],[0.5,0.68683,0.28169],[0.5,0.66931,0.29162],[0.5,0.65048,0.30079],[0.5,0.64069,0.31007],[0.5,0.64554,0.3199]],[[0.35508,0.73049,0.01976],[0.37233,0.69281,0.02781],[0.40016,0.63233,0.03575],[0.42901,0.57624,0.04493],[0.45464,0.54487,0.05566],[0.47493,0.53888,0.06808],[0.48915,0.53768,0.08238],[0.49765,0.53411,0.09876],[0.50144,0.53003,0.11746],[0.50198,0.5312,0.1387],[0.50162,0.53651,0.1624],[0.50112,0.54583,0.18763],[0.50028,0.5713,0.21153],[0.49987,0.60593,0.23128],[0.49993,0.6422,0.24628],[0.5,0.67528,0.25848],[0.5,0.69111,0.2705],[0.5,0.68667,0.28173],[0.5,0.6693,0.29166],[0.5,0.65055,0.30083],[0.5,0.64075,0.31009],[0.5,0.64554,0.3199]]],"a":[[[0.6023,0.3794,0.01834],[0.602,0.3799,0.01929],[0.6012,0.3804,0.02028],[0.5998,0.3809,0.02133],[0.598,0.3815,0.02243],[0.5958,0.382,0.02359],[0.5932,0.3826,0.02481],[0.5902,0.3834,0.02609],[0.5869,0.3842,0.02743],[0.5834,0.3853,0.02884],[0.5795,0.3866,0.03032],[0.5755,0.3881,0.03187],[0.5714,0.3899,0.0335],[0.5671,0.392,0.03522],[0.5628,0.3946,0.03701],[0.5584,0.3975,0.0389],[0.554,0.4008,0.04088],[0.5496,0.4046,0.04296],[0.5453,0.4089,0.04514],[0.5411,0.4151,0.04743],[0.5369,0.423,0.04983],[0.533,0.4322,0.05236],[0.5292,0.4422,0.05503],[0.5256,0.4526,0.05783],[0.5222,0.4631,0.06078],[0.519,0.4734,0.06388],[0.516,0.4832,0.06714],[0.5132,0.4924,0.07056],[0.5108,0.5006,0.07415],[0.5085,0.508,0.07791],[0.5065,0.5142,0.08184],[0.5048,0.5195,0.08594],[0.5033,0.5237,0.09023],[0.502,0.5269,0.09471],[0.5009,0.5293,0.09938],[0.5001,0.531,0.10424],[0.4995,0.5321,0.1093],[0.499,0.5328,0.11458],[0.4987,0.5334,0.12007],[0.4986,0.5339,0.12578],[0.4986,0.5347,0.13172],[0.4987,0.5357,0.13789],[0.4987,0.5369,0.1443],[0.4988,0.5381,0.15093],[0.4989,0.5395,0.15778],[0.4989,0.5412,0.16483],[0.499,0.543,0.17205],[0.4991,0.5454,0.1794],[0.4993,0.5494,0.18676],[0.4995,0.5551,0.19406],[0.4996,0.5623,0.20123],[0.4998,0.5705,0.20816],[0.4999,0.5798,0.21479],[0.5,0.5898,0.22105],[0.5001,0.6003,0.2269],[0.5001,0.6112,0.23231],[0.5001,0.6223,0.23729],[0.5001,0.6334,0.24188],[0.5,0.6446,0.24613],[0.5,0.6556,0.25009],[0.5,0.6662,0.25389],[0.5,0.6754,0.25768],[0.5,0.6827,0.26147],[0.5,0.6881,0.26526],[0.5,0.6914,0.26901],[0.5,0.6925,0.27269],[0.5,0.6918,0.27628],[0.5,0.6892,0.27974],[0.5,0.6852,0.28308],[0.5,0.6799,0.28629],[0.5,0.6739,0.28938],[0.5,0.6675,0.29239],[0.5,0.661,0.29534],[0.5,0.655,0.29827],[0.5,0.6496,0.30119],[0.5,0.6452,0.30415],[0.5,0.6421,0.30716],[0.5,0.6405,0.31023],[0.5,0.6405,0.31336],[0.5,0.6422,0.31657],[0.5,0.6455,0.3199]],[[0.3271,0.5001,0.0187],[0.3276,0.5002,0.01966],[0.329,0.4998,0.02067],[0.3313,0.4987,0.02174],[0.3343,0.4971,0.02285],[0.3381,0.4951,0.02403],[0.3425,0.4926,0.02526],[0.3475,0.4899,0.02656],[0.3531,0.4869,0.02792],[0.3591,0.4837,0.02935],[0.3655,0.4805,0.03086],[0.3723,0.4773,0.03244],[0.3793,0.4742,0.0341],[0.3865,0.4714,0.03584],[0.3938,0.4687,0.03768],[0.4013,0.4665,0.0396],[0.4087,0.4646,0.04162],[0.4161,0.4632,0.04374],[0.4234,0.4625,0.04597],[0.4305,0.4637,0.0483],[0.4375,0.4668,0.05075],[0.4442,0.4713,0.05333],[0.4506,0.4769,0.05603],[0.4568,0.483,0.05886],[0.4625,0.4896,0.06184],[0.468,0.4961,0.06496],[0.473,0.5024,0.06823],[0.4776,0.5083,0.07166],[0.4818,0.5137,0.07526],[0.4856,0.5183,0.07901],[0.489,0.5223,0.08294],[0.492,0.5254,0.08704],[0.4945,0.5278,0.09132],[0.4967,0.5296,0.09579],[0.4985,0.5307,0.10045],[0.4999,0.5314,0.1053],[0.5009,0.5317,0.11037],[0.5017,0.5319,0.11564],[0.5022,0.5321,0.12113],[0.5024,0.5325,0.12685],[0.5024,0.5333,0.1328],[0.5023,0.5344,0.13898],[0.5022,0.5356,0.14539],[0.5021,0.5369,0.15203],[0.5019,0.5384,0.15889],[0.5018,0.5401,0.16594],[0.5017,0.542,0.17315],[0.5015,0.5445,0.18047],[0.5012,0.5488,0.1878],[0.5009,0.5547,0.19506],[0.5006,0.5619,0.20216],[0.5004,0.5704,0.20902],[0.5001,0.5798,0.21556],[0.5,0.5898,0.22173],[0.4999,0.6004,0.22748],[0.4998,0.6112,0.2328],[0.4998,0.6222,0.2377],[0.4999,0.6333,0.24222],[0.4999,0.6444,0.2464],[0.5,0.6554,0.25031],[0.5,0.6659,0.25405],[0.5,0.675,0.2578],[0.5,0.6824,0.26157],[0.5,0.6877,0.26533],[0.5,0.691,0.26907],[0.5,0.6923,0.27274],[0.5,0.6915,0.27632],[0.5,0.689,0.27978],[0.5,0.685,0.28312],[0.5,0.6799,0.28632],[0.5,0.6739,0.28942],[0.5,0.6675,0.29243],[0.5,0.6611,0.29538],[0.5,0.655,0.2983],[0.5,0.6496,0.30122],[0.5,0.6453,0.30418],[0.5,0.6422,0.30718],[0.5,0.6406,0.31024],[0.5,0.6406,0.31338],[0.5,0.6422,0.31657],[0.5,0.6455,0.3199]],[[0.6938,0.6095,0.01915],[0.6932,0.6093,0.02012],[0.6916,0.608,0.02115],[0.6891,0.6055,0.02223],[0.6857,0.602,0.02336],[0.6815,0.5976,0.02454],[0.6765,0.5923,0.02579],[0.6708,0.5864,0.0271],[0.6646,0.5798,0.02847],[0.6579,0.5729,0.02991],[0.6507,0.5656,0.03143],[0.6431,0.5582,0.03302],[0.6352,0.5506,0.0347],[0.6272,0.5432,0.03646],[0.6189,0.536,0.03831],[0.6106,0.529,0.04026],[0.6023,0.5224,0.0423],[0.594,0.5164,0.04445],[0.5858,0.5111,0.04671],[0.5778,0.5078,0.04908],[0.57,0.5065,0.05156],[0.5625,0.5068,0.05416],[0.5553,0.5083,0.05689],[0.5484,0.5106,0.05975],[0.5419,0.5135,0.06275],[0.5359,0.5166,0.06588],[0.5302,0.5198,0.06917],[0.525,0.5228,0.07261],[0.5203,0.5254,0.07621],[0.5161,0.5277,0.07997],[0.5123,0.5295,0.08389],[0.509,0.5308,0.08799],[0.5061,0.5315,0.09227],[0.5037,0.5319,0.09674],[0.5017,0.5319,0.1014],[0.5001,0.5316,0.10626],[0.4989,0.5313,0.11132],[0.4981,0.531,0.1166],[0.4975,0.5309,0.1221],[0.4973,0.5312,0.12782],[0.4973,0.532,0.13378],[0.4974,0.5331,0.13998],[0.4975,0.5344,0.1464],[0.4977,0.5358,0.15305],[0.4978,0.5373,0.15992],[0.498,0.5391,0.16697],[0.4981,0.5411,0.17417],[0.4983,0.5437,0.18148],[0.4986,0.5481,0.18877],[0.4989,0.5542,0.19598],[0.4993,0.5617,0.20302],[0.4996,0.5703,0.20981],[0.4999,0.5797,0.21627],[0.5,0.5898,0.22235],[0.5001,0.6004,0.22801],[0.5002,0.6112,0.23325],[0.5002,0.6222,0.23808],[0.5001,0.6332,0.24253],[0.5001,0.6442,0.24665],[0.5,0.6551,0.2505],[0.5,0.6656,0.2542],[0.5,0.6747,0.25791],[0.5,0.682,0.26165],[0.5,0.6874,0.2654],[0.5,0.6907,0.26912],[0.5,0.692,0.27278],[0.5,0.6913,0.27636],[0.5,0.6889,0.27982],[0.5,0.6849,0.28315],[0.5,0.6798,0.28636],[0.5,0.6738,0.28945],[0.5,0.6675,0.29246],[0.5,0.6611,0.29541],[0.5,0.6551,0.29833],[0.5,0.6497,0.30125],[0.5,0.6453,0.3042],[0.5,0.6423,0.3072],[0.5,0.6406,0.31026],[0.5,0.6406,0.31339],[0.5,0.6422,0.31658],[0.5,0.6455,0.3199]],[[0.3551,0.7305,0.01976],[0.3555,0.73,0.02076],[0.3567,0.7276,0.0218],[0.3586,0.7235,0.0229],[0.3612,0.7178,0.02404],[0.3644,0.7107,0.02524],[0.3681,0.7024,0.02649],[0.3723,0.6928,0.0278],[0.377,0.6824,0.02918],[0.3821,0.6712,0.03062],[0.3875,0.6594,0.03214],[0.3931,0.6472,0.03374],[0.399,0.6348,0.03542],[0.4051,0.6223,0.03719],[0.4112,0.6099,0.03904],[0.4174,0.5977,0.041],[0.4237,0.586,0.04306],[0.4298,0.5748,0.04523],[0.4359,0.5644,0.04751],[0.4419,0.5562,0.0499],[0.4477,0.55,0.05241],[0.4534,0.5457,0.05504],[0.4588,0.5427,0.05779],[0.4639,0.5408,0.06067],[0.4688,0.5396,0.06369],[0.4733,0.539,0.06684],[0.4775,0.5387,0.07014],[0.4814,0.5385,0.07359],[0.4849,0.5382,0.07719],[0.4881,0.5379,0.08096],[0.4909,0.5373,0.08489],[0.4934,0.5365,0.089],[0.4955,0.5355,0.09328],[0.4973,0.5344,0.09775],[0.4988,0.5331,0.10242],[0.4999,0.5319,0.10728],[0.5008,0.5308,0.11236],[0.5015,0.53,0.11765],[0.5019,0.5296,0.12317],[0.502,0.5297,0.12891],[0.502,0.5305,0.13489],[0.502,0.5317,0.1411],[0.5019,0.533,0.14754],[0.5018,0.5345,0.15421],[0.5016,0.5362,0.16108],[0.5015,0.5381,0.16813],[0.5014,0.5402,0.17533],[0.5013,0.5429,0.18261],[0.501,0.5474,0.18987],[0.5008,0.5537,0.19703],[0.5005,0.5614,0.20399],[0.5003,0.5701,0.21069],[0.5001,0.5797,0.21706],[0.5,0.5899,0.22304],[0.4999,0.6005,0.22861],[0.4999,0.6112,0.23375],[0.4999,0.6221,0.23849],[0.4999,0.6331,0.24286],[0.4999,0.644,0.24692],[0.5,0.6548,0.25071],[0.5,0.6652,0.25436],[0.5,0.6743,0.25804],[0.5,0.6816,0.26175],[0.5,0.6871,0.26547],[0.5,0.6904,0.26918],[0.5,0.6917,0.27283],[0.5,0.6911,0.2764],[0.5,0.6887,0.27986],[0.5,0.6848,0.28319],[0.5,0.6797,0.2864],[0.5,0.6738,0.28949],[0.5,0.6675,0.2925],[0.5,0.6611,0.29544],[0.5,0.6551,0.29836],[0.5,0.6498,0.30128],[0.5,0.6454,0.30423],[0.5,0.6423,0.30723],[0.5,0.6407,0.31028],[0.5,0.6407,0.3134],[0.5,0.6422,0.31659],[0.5,0.6455,0.3199]]]}; // traiettoria della telecamera: dove sta il paesino e quanto e' grande, passo per passo
+  const PALLE = [[0.6031,0.3689,0.0888],[0.3258,0.4903,0.0907],[0.6953,0.6003,0.0931],[0.3539,0.7219,0.0962]]; // x, y, raggio di ogni pallina nella foto
   const { min, max, abs, exp, log, sin, random } = Math;
   const clamp = (x, a = 0, b = 1) => min(b, max(a, x));
   const fermo = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -17,12 +12,14 @@
 
   document.documentElement.classList.add('viva');
   const telaio = crea('div', 'telaio', document.body), quadro = crea('div', 'quadro', telaio), sezioni = [...document.querySelectorAll('main > section')];
-  const foto = (nome, subito) => { const i = crea('img', '', quadro); i.alt = ''; i.dataset.src = `foto/${nome}.webp`; if (subito) i.src = i.dataset.src; return i; };
-  const albero = foto('albero', true);
-  const menu = sezioni.filter(s => s.dataset.pallina).slice(0, PALLE.length).map((s, i) => ({ s, i, nome: s.dataset.pallina, p: PALLE[i] }));
-  // per ogni pallina: albero, sette foto sempre piu' vicine, interno
-  for (const m of menu) { m.anc = ANCORE[m.i]; m.foto = [albero, ...m.anc.slice(1, -1).map((_, j) => foto(`vicino-${m.i + 1}-${j + 1}`)), foto('dentro-' + (m.i + 1))]; }
-  const neve = crea('canvas', '', telaio), basso = crea('div', 'velo basso', telaio), alto = crea('div', 'velo alto', telaio);
+  const foto = nome => { const i = crea('img', '', quadro); i.alt = ''; i.decoding = 'async'; if (nome) i.src = `foto/${nome}.webp?v=3`; return i; };
+  const albero = foto('albero');
+  const menu = sezioni.filter(s => s.dataset.pallina).slice(0, PALLE.length).map((s, i) => {
+    const n = PERCORSO.tappe.length - 1, nomi = PERCORSO.tappe.map((_, k) => k === 0 ? 'albero' : k === n ? 'dentro-' + (i + 1) : `vicino-${i + 1}-${k}`);
+    return { s, i, nome: s.dataset.pallina, p: PALLE[i], nomi, f: foto('') };
+  });
+  const tela = crea('canvas', 'volo', telaio);
+  const neve = crea('canvas', 'neve', telaio), basso = crea('div', 'velo basso', telaio), alto = crea('div', 'velo alto', telaio);
 
   const titolo = crea('div', 'testo titolo', telaio); titolo.append(...sezioni[0].childNodes);
   for (const m of menu) {
@@ -32,15 +29,16 @@
   const torna = crea('button', 'torna', telaio); torna.type = 'button'; torna.textContent = "Torna all'albero"; torna.onclick = () => vai(0);
 
   /* misure: l'immagine copre sempre tutto lo schermo */
-  let W, H, w, h;
+  let W, H, w, h, ox, oy;
   const g = neve.getContext('2d'), DN = 1.5;
   function misura() {
-    W = telaio.clientWidth; H = telaio.clientHeight; const k = max(W / LARG, H / ALT); w = LARG * k; h = ALT * k; const ox = (W - w) / 2, oy = (H - h) * .7;
+    W = telaio.clientWidth; H = telaio.clientHeight; const k = max(W / LARG, H / ALT); w = LARG * k; h = ALT * k; ox = (W - w) / 2; oy = (H - h) * .7;
     quadro.style.cssText = `width:${w}px;height:${h}px;left:${ox}px;top:${oy}px`;
     for (const m of menu) {
       const r = m.p[2] * w; m.b.style.cssText = `width:${2 * r + 16}px;height:${2 * r + 34}px;left:${ox + m.p[0] * w - r - 8}px;top:${oy + m.p[1] * h - r}px`;
     }
     neve.width = W * DN; neve.height = H * DN; g.scale(DN, DN);
+    const q = clamp(devicePixelRatio || 1, 1.5, 2); tela.width = W * q; tela.height = H * q; if (gl) gl.viewport(0, 0, tela.width, tela.height);
   }
 
   /* neve viva dentro le palline: pochi fiocchi, leggera anche sui telefoni vecchi */
@@ -58,42 +56,87 @@
     if (!fermo) requestAnimationFrame(cade);
   }
 
-  /* zoom: una pila di foto della stessa scena, ognuna un po' piu' vicina.
-     Una foto entra solo quando copre gia' tutto lo schermo ed e' allineata a quella sotto: nessun bordo puo' vedersi. */
-  const FINE = 1.05; // ingrandimento della foto finale
-  function posa(m, t) {
-    const anc = m.uso.map(j => m.anc[j]), n = anc.length - 1, pesi = anc.slice(1).map((a, j) => max(.24, log(a[2] / anc[j][2]))).concat(.30), tot = pesi.reduce((a, b) => a + b);
-    let u = clamp(t) * tot, i = 0; while (i < n && u > pesi[i]) u -= pesi[i++]; const f = clamp(u / pesi[i]); // i = foto di base, f = quanto manca alla prossima
-    const da = anc[i], al = i < n ? anc[i + 1] : [.5 + (da[0] - .5) * FINE, .5 + (da[1] - .5) * FINE, da[2] * FINE];
-    const A = exp(mix(log(da[2]), log(al[2]), f)), mx = mix(da[0], al[0], f), my = mix(da[1], al[1], f);
-    m.foto.forEach((e, k) => {
-      const j = m.uso.indexOf(k), a = m.anc[k], c = e.style, piena = j < i || f >= .62, vede = j === i || (j === i - 1 && !(i > 0 && f >= .62));
-      if (j < 0 || !vede) { c.visibility = 'hidden'; return; }
-      const s = A / a[2], x = clamp((mx - a[0] * s) * w, w * (1 - s), 0), y = clamp((my - a[1] * s) * h, h * (1 - s), 0);
-      c.visibility = 'visible'; c.zIndex = j; c.opacity = j === 0 || piena ? 1 : ss(0, .62, f); c.transform = `translate(${x}px,${y}px) scale(${s})`;
-    });
+  /* volo: le foto sono scatti veri della stessa scena lungo un'unica traiettoria.
+     Ogni foto entra quando copre gia' tutto lo schermo ed e' allineata a quella sotto; tra una e l'altra il telefono ingrandisce.
+     Se ne tengono pronte poche per volta, preparate in anticipo, cosi' anche un telefono modesto resta fluido. */
+  const CODA = .06, FINE = 1.05, tappe = PERCORSO.tappe, ULTIMA = tappe.length - 1;
+  const scatole = new Map(); // file gia' scaricati, ancora compressi
+  const scarica = nome => { let b = scatole.get(nome); if (!b) { b = fetch(`foto/${nome}.webp?v=3`).then(r => { if (!r.ok) throw 0; return r.blob(); }); b.catch(() => scatole.delete(nome)); scatole.set(nome, b); } return b; };
+  const gl = tela.getContext('webgl2', { alpha: false, antialias: false, depth: false, powerPreference: 'high-performance' });
+  let vivo = !!gl, uR, uA;
+  if (gl) {
+    const p = gl.createProgram(), sh = (t, c) => { const o = gl.createShader(t); gl.shaderSource(o, '#version 300 es\n' + c); gl.compileShader(o); gl.attachShader(p, o); };
+    sh(gl.VERTEX_SHADER, 'uniform vec4 r;out vec2 v;void main(){v=vec2(gl_VertexID&1,gl_VertexID>>1);gl_Position=vec4(r.xy+v*r.zw,0.,1.);}');
+    sh(gl.FRAGMENT_SHADER, 'precision mediump float;uniform sampler2D s;uniform float a;in vec2 v;out vec4 c;void main(){c=vec4(texture(s,v).rgb,a);}');
+    gl.linkProgram(p); gl.useProgram(p); uR = gl.getUniformLocation(p, 'r'); uA = gl.getUniformLocation(p, 'a');
+    gl.bindVertexArray(gl.createVertexArray()); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    tela.addEventListener('webglcontextlost', () => { vivo = false; });
   }
-  const carica = m => Promise.all(m.foto.map(e => { if (!e.src) e.src = e.dataset.src; return e.decode ? e.decode().catch(() => {}) : 0; }));
+  const pronte = new Map(), libere = [], inArrivo = new Set(), daCaricare = []; // foto sulla scheda grafica, posti liberi, foto in preparazione
+  function prepara(nome) {
+    if (pronte.has(nome) || inArrivo.has(nome)) return; inArrivo.add(nome);
+    scarica(nome).then(b => createImageBitmap(b)).then(b => daCaricare.push([nome, b])).catch(() => setTimeout(() => inArrivo.delete(nome), 1500));
+  }
+  function caricaUna(ora) {
+    const x = daCaricare.shift(); if (!x) return; const [nome, b] = x, t = libere.pop() || gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, b); gl.generateMipmap(gl.TEXTURE_2D);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    b.close(); inArrivo.delete(nome); pronte.set(nome, { t, nata: ora });
+  }
+  const traccia = (m, e) => { // posizione morbida lungo la traiettoria
+    const a = PERCORSO.a[m.i], n = a.length - 1, x = clamp(e) * n, i = min(n - 1, x | 0), f = x - i, P = j => a[clamp(j, 0, n)], [p, q, r, s] = [P(i - 1), P(i), P(i + 1), P(i + 2)];
+    return [0, 1, 2].map(c => { const [A, B, C, D] = c < 2 ? [p[c], q[c], r[c], s[c]] : [log(p[2]), log(q[2]), log(r[2]), log(s[2])]; const v = B + .5 * f * (C - A + f * (2 * A - 5 * B + 4 * C - D + f * (3 * (B - C) + D - A))); return c < 2 ? v : exp(v); });
+  };
+  function disegna(m, u, ora) { // u da 0 (albero) a 1 + CODA (dentro)
+    const e = min(1, u), oltre = clamp((u - 1) / CODA); let [mx, my, A] = traccia(m, e);
+    if (oltre) { const s = 1 + (FINE - 1) * oltre; mx = .5 + (mx - .5) * s; my = .5 + (my - .5) * s; A *= s; }
+    let i = 0; while (i < ULTIMA && tappe[i + 1] <= e) i++;
+    const f = i === ULTIMA ? oltre : (e - tappe[i]) / (tappe[i + 1] - tappe[i]);
+    let sotto = i - 1; while (sotto >= 0 && !pronte.has(m.nomi[sotto])) sotto--;
+    const metti = (k, a) => {
+      const o = pronte.get(m.nomi[k]); if (!o || a <= 0) return; const n = PERCORSO.foto[m.i][k], s = max(1, A / n[2]);
+      const x = clamp((mx - n[0] * s) * w, w * (1 - s), 0) + ox, y = clamp((my - n[1] * s) * h, h * (1 - s), 0) + oy;
+      gl.bindTexture(gl.TEXTURE_2D, o.t); gl.uniform4f(uR, x / W * 2 - 1, 1 - y / H * 2, w * s / W * 2, -h * s / H * 2); gl.uniform1f(uA, a); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    };
+    const o = pronte.get(m.nomi[i]); if (sotto >= 0) metti(sotto, 1);
+    if (o) metti(i, sotto < 0 ? 1 : min(ss(0, i === ULTIMA ? 1 : .7, f), clamp((ora - o.nata) / 90)));
+    return i;
+  }
   function vola(m, verso, durata) {
-    return new Promise(async ok => {
-      await Promise.race([carica(m), new Promise(r => setTimeout(r, 4000))]);
-      m.uso = m.foto.map((e, j) => j).filter(j => m.foto[j].complete && m.foto[j].naturalWidth); // con la rete lenta usa solo le foto gia' arrivate
-      testi(null); m.foto.forEach(e => { e.style.willChange = 'transform, opacity'; });
-      let inizio = 0; const D = fermo ? 1 : durata;
+    if (!vivo || fermo) return new Promise(ok => { testi(null); mostra(verso > 0 ? m : null); setTimeout(ok, fermo ? 0 : 450); });
+    return new Promise(ok => {
+      const avvio = verso > 0 ? [0, 1, 2, 3] : [ULTIMA, ULTIMA - 1, ULTIMA - 2, ULTIMA - 3]; avvio.forEach(k => prepara(m.nomi[k]));
+      let p = 0, prec = 0, chiesto = 0, via = false, detto = false;
       requestAnimationFrame(function passo(ora) {
-        inizio ||= ora; const p = clamp((ora - inizio) / D), e = p * p * p * (p * (6 * p - 15) + 10) * .55 + p * p * (3 - 2 * p) * .45, t = verso > 0 ? e : 1 - e;
-        posa(m, t); if (verso > 0 && p > .74) testi(m.i);
+        if (!vivo) { tela.classList.remove('su'); mostra(verso > 0 ? m : null); return ok(); }
+        chiesto ||= ora; caricaUna(ora);
+        if (!via && ora - chiesto > 9000) { testi(null); mostra(verso > 0 ? m : null); return ok(); } // rete assente: niente volo, ma i piatti si vedono
+        if (!via) {
+          const ce = avvio.filter(k => pronte.has(m.nomi[k])).length; if (!pronte.has(m.nomi[avvio[0]]) || (ce < 4 && ora - chiesto < 3500)) return requestAnimationFrame(passo);
+          via = true; prec = ora; testi(null); disegna(m, verso > 0 ? 0 : 1 + CODA, ora); tela.classList.add('su'); return requestAnimationFrame(passo);
+        }
+        p = min(1, p + min(34, ora - prec) / durata); prec = ora; // se il telefono perde un colpo, rallenta invece di saltare
+        const e = p * p * p * (p * (6 * p - 15) + 10) * .5 + p * p * (3 - 2 * p) * .5, i = disegna(m, (verso > 0 ? e : 1 - e) * (1 + CODA), ora);
+        for (let k = -1; k <= 4; k++) { const j = i + k * verso; if (j >= 0 && j <= ULTIMA) prepara(m.nomi[j]); }
+        for (const [nome, o] of pronte) { const k = m.nomi.indexOf(nome); if (nome !== 'albero' && (k < 0 || (k - i) * verso < -2)) { pronte.delete(nome); libere.push(o.t); } }
+        if (verso > 0 && p > .76 && !detto) { detto = true; testi(m.i); }
         if (p < 1) return requestAnimationFrame(passo);
-        m.foto.forEach(x => { x.style.willChange = ''; }); ok();
+        mostra(verso > 0 ? m : null); const fatto = () => { tela.classList.remove('su'); ok(); }, im = verso > 0 ? m.f : albero;
+        (im.decode ? im.decode().catch(() => {}) : Promise.resolve()).then(() => requestAnimationFrame(() => requestAnimationFrame(fatto)));
       });
     });
+  }
+  function mostra(m) { // foto ferma sotto al volo: albero o interno
+    if (m && !m.f.src) m.f.src = `foto/${m.nomi[ULTIMA]}.webp?v=3`;
+    if (m) m.f.style.transform = `translate(${-w * (FINE - 1) / 2}px,${-h * (FINE - 1) / 2}px) scale(${FINE})`;
+    for (const n of menu) n.f.classList.toggle('su', n === m); albero.classList.toggle('su', !m);
   }
   function testi(i) { // -1 = albero, null = in volo
     if (i !== null && i >= 0 && meta !== i) return;
     titolo.classList.toggle('su', i === -1); basso.classList.toggle('su', i === -1);
     for (const m of menu) { m.b.inert = i !== -1; m.t.classList.toggle('su', m.i === i); }
     const dentro = i !== null && i >= 0; alto.classList.toggle('su', dentro); neve.classList.toggle('su', dentro); torna.inert = !dentro;
-    if (dentro && !nevica) { nevica = true; prima = performance.now(); requestAnimationFrame(cade); } else if (!dentro) nevica = false;
+    if (!dentro) nevica = false;
   }
 
   let dove = -1, meta = -1, occupato = false;
@@ -101,10 +144,10 @@
     if (occupato) return; occupato = true;
     while (dove !== meta) {
       const m = meta;
-      if (dove >= 0) { await vola(menu[dove], -1, m >= 0 ? 1300 : 1900); dove = -1; }
-      else { await vola(menu[m], 1, 2600); dove = m; }
+      if (dove >= 0) { await vola(menu[dove], -1, m >= 0 ? 1400 : 2000); dove = -1; }
+      else { await vola(menu[m], 1, 2800); dove = m; }
     }
-    testi(dove); occupato = false;
+    testi(dove); occupato = false; if (dove >= 0 && !nevica) { nevica = true; prima = performance.now(); requestAnimationFrame(cade); } // la neve parte a volo finito
   }
   const vai = i => { meta = i - 1; scrollTo({ top: sezioni[i].offsetTop, behavior: 'instant' }); parti(); };
   addEventListener('scroll', () => {
@@ -113,8 +156,12 @@
   }, { passive: true });
   addEventListener('keydown', e => { if (e.key === 'Escape') vai(0); });
 
-  misura(); testi(-1); if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; scrollTo(0, 0);
-  addEventListener('load', async () => { for (const m of menu) await carica(m); });
+  misura(); mostra(null); testi(-1); if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; scrollTo(0, 0);
+  // scarica le foto con calma, una alla volta, e si ferma mentre si vola
+  addEventListener('load', async () => {
+    if (vivo) { prepara('albero'); const su = ora => { caricaUna(ora); if (!pronte.has('albero') && !occupato) requestAnimationFrame(su); }; requestAnimationFrame(su); }
+    for (const parte of [[0, 5], [5, ULTIMA + 1]]) for (const m of menu) for (const nome of m.nomi.slice(...parte)) { while (occupato) await new Promise(r => setTimeout(r, 200)); await scarica(nome).catch(() => {}); }
+  });
   let largo = innerWidth, altoS = innerHeight;
-  addEventListener('resize', () => { if (innerWidth !== largo || abs(innerHeight - altoS) > 120) { largo = innerWidth; altoS = innerHeight; misura(); if (dove >= 0 && !occupato) posa(menu[dove], 1); } });
+  addEventListener('resize', () => { if (innerWidth !== largo || abs(innerHeight - altoS) > 120) { largo = innerWidth; altoS = innerHeight; misura(); mostra(menu[dove] || null); } });
 })();
