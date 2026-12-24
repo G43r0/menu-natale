@@ -22,7 +22,7 @@
 
   const titolo = crea('div', 'testo titolo', telaio); titolo.append(...sezioni[0].childNodes);
   for (const m of menu) {
-    m.t = crea('div', 'testo piatti', telaio); crea('h2', '', m.t).textContent = m.nome; m.t.append(...m.s.childNodes);
+    m.t = crea('div', 'testo piatti', telaio); crea('h2', '', m.t).textContent = m.nome; m.t.append(...m.s.childNodes); m.t.classList.toggle('lungo', m.t.querySelectorAll('li').length > 4); // elenco lungo: righe piu' strette
     m.b = crea('button', 'pallina', telaio); m.b.type = 'button'; crea('span', '', m.b).textContent = m.nome; m.b.onclick = () => vai(m.i + 1);
   }
   const torna = crea('button', 'torna', telaio); torna.type = 'button'; torna.textContent = "Torna all'albero"; torna.onclick = () => vai(0);

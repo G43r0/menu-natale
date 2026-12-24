@@ -36,6 +36,11 @@ li + li { margin-top: calc(var(--u) * 5); }
 .testo.titolo p { margin-top: 7px; font-size: 18px; color: #f3cf96; }
 .testo.piatti { top: 13svh; padding: 0 calc(var(--u) * 8); text-align: center; text-shadow: 0 1px 12px rgba(0, 0, 0, .75); }
 
+.testo.lungo { top: 11svh; text-shadow: 0 1px 3px rgba(0, 0, 0, .8), 0 1px 14px rgba(0, 0, 0, .85); }
+.testo.lungo h2 { margin-bottom: calc(var(--u) * 5); }
+.testo.lungo li { font-size: calc(var(--u) * 5.7); line-height: 1.2; }
+.testo.lungo li + li { margin-top: calc(var(--u) * 2.5); }
+
 .telaio button { position: absolute; font: 400 17px/1 Marcellus, Georgia, serif; color: #fff6e6; background: none; border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .pallina { transition: opacity .3s; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; border-radius: 40px; }
 .pallina span { white-space: nowrap; padding: 7px 13px 8px; border-radius: 17px; background: rgba(12, 15, 11, .80); }
