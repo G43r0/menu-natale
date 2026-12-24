@@ -32,9 +32,10 @@
   const g = neve.getContext('2d'), DN = 1.5;
   function misura() {
     W = telaio.clientWidth; H = telaio.clientHeight; const k = max(W / LARG, H / ALT); w = LARG * k; h = ALT * k; ox = (W - w) / 2; oy = (H - h) * .7;
+    const sotto = max(...menu.map(m => m.p[1] * h + m.p[2] * w + 34)); oy = max(H - h, min(oy, titolo.offsetTop - 8 - sotto)); const manca = clamp(sotto + oy + 8 - titolo.offsetTop, 0, 44); // l'ultima pallina e la sua etichetta restano sopra al titolo
     quadro.style.cssText = `width:${w}px;height:${h}px;left:${ox}px;top:${oy}px`;
     for (const m of menu) {
-      const r = m.p[2] * w; m.b.style.cssText = `width:${2 * r + 16}px;height:${2 * r + 34}px;left:${ox + m.p[0] * w - r - 8}px;top:${oy + m.p[1] * h - r}px`;
+      const r = m.p[2] * w; m.b.style.cssText = `width:${2 * r + 16}px;height:${2 * r + 34 - (m.p[1] * h + r + 34 === sotto ? manca : 0)}px;left:${ox + m.p[0] * w - r - 8}px;top:${oy + m.p[1] * h - r}px`;
     }
     neve.width = W * DN; neve.height = H * DN; g.scale(DN, DN);
     const q = clamp(devicePixelRatio || 1, 1.5, 2); tela.width = W * q; tela.height = H * q; if (gl) gl.viewport(0, 0, tela.width, tela.height);
@@ -69,10 +70,21 @@
       void main(){vec2 q=vec2(gl_VertexID%${MX + 1},gl_VertexID/${MX + 1})/vec2(${MX}.,${MY}.),X=ancore.zw+(q-centro.xy)/centro.z,x=X,v;
       for(int i=0;i<3;i++){v=textureLod(moto,vec3(x,scala.z),0.).rg*scala.xy;x=X-passo.y*v;}
       a=ancore.xy+(x-ancore.zw)*passo.x;b=x+v;gl_Position=vec4(riquadro.xy+q*riquadro.zw,0.,1.);}`);
-    sh(gl.FRAGMENT_SHADER, `uniform sampler2D prima,dopo;uniform vec2 peso;in vec2 a,b;out vec4 c;
-      void main(){vec2 e=min(b,1.-b);c=vec4(mix(texture(prima,a).rgb,texture(dopo,b).rgb,peso.x*clamp(min(e.x,e.y)/peso.y,0.,1.)),1.);}`);
-    gl.linkProgram(p); gl.useProgram(p); for (const n of ['riquadro', 'ancore', 'centro', 'scala', 'passo', 'peso', 'prima', 'dopo', 'moto']) U[n] = gl.getUniformLocation(p, n);
-    gl.uniform1i(U.prima, 0); gl.uniform1i(U.dopo, 1); gl.uniform1i(U.moto, 2);
+    sh(gl.FRAGMENT_SHADER, `uniform sampler2D prima,dopo;uniform vec2 peso,vita;uniform vec3 sfere[4];in vec2 a,b;out vec4 c;
+      float caso(vec2 p){return fract(sin(dot(mod(p,97.),vec2(12.9898,78.233)))*43758.5453);}
+      float macchie(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(caso(i),caso(i+vec2(1,0)),f.x),mix(caso(i+vec2(0,1)),caso(i+vec2(1,1)),f.x),f.y);}
+      vec3 albero(vec2 p){ // vita.x quanto, vita.y secondi: rami che respirano, palline che dondolano, lucine che tremolano
+        const float R=2.16667;float t=vita.y,fermo=1.;vec2 d=vec2(0);
+        for(int i=0;i<4;i++){vec2 v=(p-sfere[i].xy)*vec2(1,R);float r=sfere[i].z,k=1.-smoothstep(r*1.02,r*1.5,length(v)),g=.065*sin(t*(1.05+.13*float(i))+float(i)*1.9);v.y+=r*1.3;d+=k*g*vec2(v.y,-v.x/R);fermo*=1.-k;}
+        float chioma=smoothstep(.02,-.10,abs(p.x-.5)-(p.y-.13)*.72)*smoothstep(.86,.76,p.y);
+        d+=fermo*chioma*.0030*vec2(sin(t*.9+p.y*11.+p.x*5.)+.5*sin(t*1.7+p.x*19.-p.y*13.),.35*sin(t*1.2+p.x*14.));
+        vec3 q=texture(prima,p+d*vita.x).rgb;float n=macchie(p*vec2(19.,41.)),n2=macchie(p*vec2(17.,37.)+31.),luce=max(smoothstep(.10,.42,q.r-q.b)*smoothstep(.38,.85,q.r),smoothstep(.55,.8,q.b)*fermo)*smoothstep(.03,-.05,abs(p.x-.5)-(p.y-.13)*.95); // solo le lucine sull'albero
+        float onda=.5+.32*sin(t*2.1+n*9.)+.18*sin(t*3.7+n2*9.); // la fase cambia nello spazio, mai la velocita': niente cerchi
+        float g=vita.x*luce*(onda*1.2-.7);q*=1.+g*(g<0.?vec3(.8,1.,1.25):vec3(1.)); // piu' deboli = piu' calde
+        vec2 s=(p-vec2(.5,.132))*vec2(1,R);q+=vita.x*vec3(1.,.72,.36)*exp(-dot(s,s)*420.)*(.16+.16*sin(t*1.6));return q;}
+      void main(){vec2 e=min(b,1.-b);c=vec4(mix(vita.x>0.?albero(a):texture(prima,a).rgb,texture(dopo,b).rgb,peso.x*clamp(min(e.x,e.y)/peso.y,0.,1.)),1.);}`);
+    gl.linkProgram(p); gl.useProgram(p); for (const n of ['riquadro', 'ancore', 'centro', 'scala', 'passo', 'peso', 'prima', 'dopo', 'moto', 'vita', 'sfere']) U[n] = gl.getUniformLocation(p, n);
+    gl.uniform1i(U.prima, 0); gl.uniform1i(U.dopo, 1); gl.uniform1i(U.moto, 2); gl.uniform3fv(U.sfere, PALLE.flat());
     const ix = new Uint16Array(MX * MY * 6); let n = 0;
     for (let y = 0; y < MY; y++) for (let x = 0; x < MX; x++) { const o = y * (MX + 1) + x, v = o + MX + 1; ix.set([o, o + 1, v, v, o + 1, v + 1], n); n += 6; }
     gl.bindVertexArray(gl.createVertexArray()); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, ix, gl.STATIC_DRAW);
@@ -107,6 +119,7 @@
   };
   const entra = p => 1 - (1 - p) ** 3 * (1 + 3 * p); // parte subito e atterra piano
   const tratto = u => { let i = 0; while (i < ULTIMA - 1 && tappe[i + 1] <= u) i++; return i; };
+  let vita = 0; // quanto si muove l'albero: 0 fermo, 1 pieno
   function disegna(m, u, ora) { // u da 0 (albero) a 1 (dentro)
     const e = min(1, u), z = clamp((u - .75) / .25); let [mx, my, A] = traccia(m, e);
     if (z) { const s = 1 + (FINE - 1) * z * z * (3 - 2 * z); mx = .5 + (mx - .5) * s; my = .5 + (my - .5) * s; A *= s; }
@@ -115,6 +128,7 @@
     const muove = m.tm && k === i ? PERCORSO.m[m.i][i] : [0, 0];
     gl.uniform4f(U.riquadro, ox / W * 2 - 1, 1 - oy / H * 2, w / W * 2, -h / H * 2); gl.uniform4f(U.ancore, p[0], p[1], q[0], q[1]); gl.uniform3f(U.centro, mx, my, A / q[2]);
     gl.uniform3f(U.scala, muove[0], muove[1], i); gl.uniform2f(U.passo, p[2] / q[2], f); gl.uniform2f(U.peso, !y ? 0 : !x ? 1 : f * clamp((ora - y.nata) / 120), x ? .06 * (1 - f) + 1e-4 : 1e-6);
+    gl.uniform2f(U.vita, x && !k ? vita : 0, ora / 1000 % 3600);
     gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D_ARRAY, m.tm || null); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, (y || x).t); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, (x || y).t);
     gl.drawElements(gl.TRIANGLES, MX * MY * 6, gl.UNSIGNED_SHORT, 0);
   }
@@ -130,12 +144,12 @@
         chiesto ||= ora; caricaUna(ora);
         if (!via && ora - chiesto > 9000) { testi(null); mostra(verso > 0 ? m : null); return ok(); } // rete assente: niente volo, ma i piatti si vedono
         if (!via) {
-          if (!avvio.slice(0, 2).every(c) || ((!avvio.every(c) || !m.tm) && ora - chiesto < 3500)) return requestAnimationFrame(giro);
+          if (!avvio.slice(0, 2).every(c) || ((!avvio.every(c) || !m.tm) && ora - chiesto < 3500)) { if (verso > 0 && vita) disegna(m, 0, ora); return requestAnimationFrame(giro); }
           via = true; prec = ora; testi(null); disegna(m, luogo(0), ora); tela.classList.add('su'); return requestAnimationFrame(giro);
         }
         // se le foto non arrivano in tempo il volo rallenta con dolcezza, invece di saltare
         let i = tratto(luogo(p)), pronta = 0; const oltre = verso > 0 ? i + 2 : i - 1; while (pronta < 3 && c(oltre + pronta * verso)) pronta++;
-        const dt = min(34, ora - prec), q = min(1, p + dt * passo / durata), j = tratto(luogo(q)); prec = ora; passo += ([.08, .5, .85, 1][pronta] - passo) * min(1, dt / 110);
+        const dt = min(34, ora - prec), q = min(1, p + dt * passo / durata), j = tratto(luogo(q)); prec = ora; vita = verso > 0 ? max(0, vita - dt / 600) : 0; passo += ([.08, .5, .85, 1][pronta] - passo) * min(1, dt / 110);
         if (c(j) && c(j + 1)) { p = q; i = j; stallo = 0; } else if ((stallo += dt) > 4000) { mostra(verso > 0 ? m : null); if (verso > 0) testi(m.i); tela.classList.remove('su'); return ok(); } // rete caduta a meta': arriva subito
         disegna(m, luogo(p), ora);
         for (let k = 0; k <= 5; k++) { const j = verso > 0 ? i + k : i + 1 - k; if (j >= 0 && j <= ULTIMA) prepara(m.nomi[j]); }
@@ -147,6 +161,13 @@
       });
     });
   }
+  let ultimo = 0, respira = false;
+  function albeggia(ora) { // l'albero vive finche' lo si guarda: 30 immagini al secondo bastano e non scaldano il telefono
+    if (occupato || dove !== -1 || !vivo) { respira = false; return; }
+    if (pronte.has('albero') && ora - ultimo > 30) { vita = min(1, vita + min(60, ora - ultimo) / 1200); ultimo = ora; disegna(menu[0], 0, ora); tela.classList.add('su'); }
+    requestAnimationFrame(albeggia);
+  }
+  const anima = () => { if (!fermo && !respira) { respira = true; requestAnimationFrame(albeggia); } };
   const interno = m => { if (!m.f.src) m.f.src = `foto/dentro-${m.i + 1}.webp?v=4`; }; // foto ferma dell'interno, piu' nitida
   function mostra(m) { // foto ferma sotto al volo: albero o interno
     if (m) interno(m);
@@ -169,7 +190,7 @@
       if (dove >= 0) { await vola(menu[dove], -1, m >= 0 ? 1700 : 2200); dove = -1; }
       else { await vola(menu[m], 1, 3000); dove = m; }
     }
-    testi(dove); occupato = false; if (dove >= 0 && !nevica) { nevica = true; prima = performance.now(); requestAnimationFrame(cade); } // la neve parte a volo finito
+    testi(dove); occupato = false; if (dove < 0) anima(); if (dove >= 0 && !nevica) { nevica = true; prima = performance.now(); requestAnimationFrame(cade); } // la neve parte a volo finito
   }
   const vai = i => { meta = i - 1; scrollTo({ top: sezioni[i].offsetTop, behavior: 'instant' }); parti(); };
   addEventListener('scroll', () => {
@@ -178,10 +199,11 @@
   }, { passive: true });
   addEventListener('keydown', e => { if (e.key === 'Escape') vai(0); });
 
+  document.fonts?.ready.then(() => { if (!occupato) { misura(); mostra(menu[dove] || null); } });
   misura(); mostra(null); testi(-1); if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; scrollTo(0, 0);
   // scarica le foto con calma, una alla volta, e si ferma mentre si vola
   addEventListener('load', async () => {
-    if (vivo) { prepara('albero'); const su = ora => { caricaUna(ora); if (!pronte.has('albero') && !occupato) requestAnimationFrame(su); }; requestAnimationFrame(su); }
+    if (vivo) { prepara('albero'); const su = ora => { caricaUna(ora); if (!pronte.has('albero') && !occupato) requestAnimationFrame(su); }; requestAnimationFrame(su); anima(); }
     for (const parte of [[0, 5], [5, ULTIMA + 1]]) for (const m of menu) for (const nome of [...m.nomi.slice(...parte), ...(parte[0] ? ['dentro-' + (m.i + 1)] : [])]) { if (vivo && !parte[0]) movimento(m); while (occupato) await new Promise(r => setTimeout(r, 200)); await scarica(nome).catch(() => {}); }
   });
   let largo = innerWidth, altoS = innerHeight;

@@ -27,13 +27,21 @@ li + li { margin-top: calc(var(--u) * 5); }
 .neve, .velo, .testo { opacity: 0; will-change: opacity; transition: opacity .3s ease-out; }
 .neve.su, .velo.su, .testo.su { opacity: 1; transition: opacity .7s ease-out; }
 .velo { position: absolute; inset: 0; pointer-events: none; }
-.velo.basso { background: linear-gradient(to top, rgba(7, 8, 6, .92) 0, rgba(7, 8, 6, .74) 11%, rgba(7, 8, 6, 0) 25%); }
+.velo.basso { background: linear-gradient(to top, rgba(7, 8, 6, .92) 0, rgba(7, 8, 6, .78) 14%, rgba(7, 8, 6, 0) 28%); }
 .velo.alto { background: linear-gradient(to bottom, rgba(5, 7, 5, .74) 0, rgba(5, 7, 5, .62) 38%, rgba(5, 7, 5, 0) 66%); }
 
 .testo { position: absolute; left: 0; right: 0; pointer-events: none; }
 .testo.titolo { bottom: calc(100lvh - 100svh + 18px + env(safe-area-inset-bottom)); text-align: center; }
 .testo.titolo h1 { font-size: calc(var(--u) * 12.6); white-space: nowrap; }
 .testo.titolo p { margin-top: 7px; font-size: 18px; color: #f3cf96; }
+.testo.titolo .luogo { margin-top: 8px; font-size: calc(var(--u) * 4.7); color: #fff6e6; }
+.luogo span { white-space: nowrap; }
+@media (min-aspect-ratio: 51/100) { /* schermi bassi: il titolo non deve toccare l'ultima pallina */
+  .testo.titolo { bottom: calc(100lvh - 100svh + 10px + env(safe-area-inset-bottom)); }
+  .testo.titolo h1 { font-size: calc(var(--u) * 10); }
+  .testo.titolo .luogo { margin-top: 4px; font-size: calc(var(--u) * 4.4); }
+  .testo.titolo p { margin-top: 4px; font-size: 16px; }
+}
 .testo.piatti { top: 13svh; padding: 0 calc(var(--u) * 8); text-align: center; text-shadow: 0 1px 12px rgba(0, 0, 0, .75); }
 
 .testo.lungo { top: 11svh; text-shadow: 0 1px 3px rgba(0, 0, 0, .8), 0 1px 14px rgba(0, 0, 0, .85); }
