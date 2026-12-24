@@ -73,15 +73,13 @@
     sh(gl.FRAGMENT_SHADER, `uniform sampler2D prima,dopo;uniform vec2 peso,vita;uniform vec3 sfere[4];in vec2 a,b;out vec4 c;
       float caso(vec2 p){return fract(sin(dot(mod(p,97.),vec2(12.9898,78.233)))*43758.5453);}
       float macchie(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(caso(i),caso(i+vec2(1,0)),f.x),mix(caso(i+vec2(0,1)),caso(i+vec2(1,1)),f.x),f.y);}
-      vec3 albero(vec2 p){ // vita.x quanto, vita.y secondi: rami che respirano, palline che dondolano, lucine che tremolano
-        const float R=2.16667;float t=vita.y,fermo=1.;vec2 d=vec2(0);
-        for(int i=0;i<4;i++){vec2 v=(p-sfere[i].xy)*vec2(1,R);float r=sfere[i].z,k=1.-smoothstep(r*1.02,r*1.5,length(v)),g=.065*sin(t*(1.05+.13*float(i))+float(i)*1.9);v.y+=r*1.3;d+=k*g*vec2(v.y,-v.x/R);fermo*=1.-k;}
-        float chioma=smoothstep(.02,-.10,abs(p.x-.5)-(p.y-.13)*.72)*smoothstep(.86,.76,p.y);
-        d+=fermo*chioma*.0030*vec2(sin(t*.9+p.y*11.+p.x*5.)+.5*sin(t*1.7+p.x*19.-p.y*13.),.35*sin(t*1.2+p.x*14.));
-        vec3 q=texture(prima,p+d*vita.x).rgb;float n=macchie(p*vec2(19.,41.)),n2=macchie(p*vec2(17.,37.)+31.),luce=max(smoothstep(.10,.42,q.r-q.b)*smoothstep(.38,.85,q.r),smoothstep(.55,.8,q.b)*fermo)*smoothstep(.03,-.05,abs(p.x-.5)-(p.y-.13)*.95); // solo le lucine sull'albero
+      vec3 albero(vec2 p){ // vita.x quanto, vita.y secondi: tremolano solo le lucine, tutto il resto e' fermo
+        const float R=2.16667;float t=vita.y,fermo=1.;
+        for(int i=0;i<4;i++){float r=sfere[i].z;fermo*=smoothstep(r*1.02,r*1.2,length((p-sfere[i].xy)*vec2(1,R)));} // la neve nelle palline non e' una luce
+        vec3 q=texture(prima,p).rgb;float n=macchie(p*vec2(19.,41.)),n2=macchie(p*vec2(17.,37.)+31.),luce=max(smoothstep(.10,.42,q.r-q.b)*smoothstep(.38,.85,q.r),smoothstep(.55,.8,q.b)*fermo)*smoothstep(.03,-.05,abs(p.x-.5)-(p.y-.13)*.95); // solo le lucine sull'albero
         float onda=.5+.32*sin(t*2.1+n*9.)+.18*sin(t*3.7+n2*9.); // la fase cambia nello spazio, mai la velocita': niente cerchi
         float g=vita.x*luce*(onda*1.2-.7);q*=1.+g*(g<0.?vec3(.8,1.,1.25):vec3(1.)); // piu' deboli = piu' calde
-        vec2 s=(p-vec2(.5,.132))*vec2(1,R);q+=vita.x*vec3(1.,.72,.36)*exp(-dot(s,s)*420.)*(.16+.16*sin(t*1.6));return q;}
+        return q;}
       void main(){vec2 e=min(b,1.-b);c=vec4(mix(vita.x>0.?albero(a):texture(prima,a).rgb,texture(dopo,b).rgb,peso.x*clamp(min(e.x,e.y)/peso.y,0.,1.)),1.);}`);
     gl.linkProgram(p); gl.useProgram(p); for (const n of ['riquadro', 'ancore', 'centro', 'scala', 'passo', 'peso', 'prima', 'dopo', 'moto', 'vita', 'sfere']) U[n] = gl.getUniformLocation(p, n);
     gl.uniform1i(U.prima, 0); gl.uniform1i(U.dopo, 1); gl.uniform1i(U.moto, 2); gl.uniform3fv(U.sfere, PALLE.flat());
