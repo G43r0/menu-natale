@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#080a16">
+<title>Menù di Capodanno</title>
+<link rel="preload" href="../font/marcellus.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="stile.css?v=1">
+</head>
+<body>
+
+<!-- PER MODIFICARE IL MENU
+     Ogni piatto è una riga <li>...</li>: cancellala per toglierlo, copiala per aggiungerne uno.
+     Ogni piatto diventa da solo un fuoco d'artificio.
+     Il nome tra virgolette dopo data-razzo è quello scritto sul razzo e in cima ai piatti.
+     I razzi nella cassa sono quattro: si possono cambiare nome e piatti, non aggiungerne un quinto. -->
+<main>
+
+  <section class="copertina">
+    <h1>Menù di Capodanno</h1>
+    <p class="luogo">Ristorante all’Infernetto <span>(ex via Lanciani)</span></p>
+    <p>Accendi un razzo</p>
+  </section>
+
+  <section data-razzo="Antipasti">
+    <ul>
+      <li>Gli antipasti di Donatella</li>
+      <li>Pettole fritte</li>
+    </ul>
+  </section>
+
+  <section data-razzo="Primi">
+    <ul>
+      <li>Risotto alla crema di scampi</li>
+      <li>Calamarata con pesce spada, gamberoni e pachino</li>
+    </ul>
+  </section>
+
+  <section data-razzo="Secondi">
+    <ul>
+      <li>Bruschetta ai calamari</li>
+      <li>Scampi alla brace</li>
+      <li>Insalatina di campo</li>
+    </ul>
+  </section>
+
+  <section data-razzo="Frutta e dolci">
+    <ul>
+      <li>Frutta</li>
+      <li>Dolci natalizi</li>
+      <li>Panettone</li>
+      <li>Torrone</li>
+      <li>Pastiera napoletana</li>
+      <li>Pirsiddi pugliesi</li>
+      <li>Mandorle zuccherate</li>
+    </ul>
+  </section>
+
+</main>
+
+<script src="fuochi.js?v=1"></script>
+</body>
+</html>

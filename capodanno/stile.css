@@ -1,0 +1,53 @@
+@font-face { font-family: Marcellus; src: url(../font/marcellus.woff2) format("woff2"); font-display: swap; }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: #080a16; color: #fff6e6; }
+body { --u: min(1vw, .6vh); font-family: Marcellus, Georgia, serif; -webkit-font-smoothing: antialiased; }
+ul { list-style: none; }
+
+/* pagina semplice, se il telefono non regge la grafica */
+section { padding: 32px 24px; text-align: center; }
+h1 { font-weight: 400; font-size: calc(var(--u) * 11); line-height: 1; letter-spacing: -.02em; }
+h2 { font-weight: 400; font-size: calc(var(--u) * 11); line-height: 1.05; letter-spacing: -.01em; margin-bottom: 20px; }
+li { font-size: calc(var(--u) * 6.2); line-height: 1.18; text-wrap: balance; }
+li + li { margin-top: 14px; }
+
+html:not(.viva) section[data-razzo]::before { content: attr(data-razzo); display: block; margin-bottom: 18px; font-size: calc(var(--u) * 10); line-height: 1.05; }
+html:not(.viva) .copertina p { margin-top: 10px; }
+html:not(.viva) .copertina p:last-child { display: none; }
+
+/* versione con i fuochi */
+.viva { scroll-snap-type: y mandatory; scrollbar-width: none; overscroll-behavior: none; }
+.viva::-webkit-scrollbar { display: none; }
+.viva section { height: 100vh; height: 100svh; padding: 0; scroll-snap-align: start; scroll-snap-stop: always; }
+
+.telaio { position: fixed; top: 0; left: 0; right: 0; margin: auto; width: min(100vw, 60vh); height: 100vh; height: 100lvh; overflow: hidden; background: #080a16; }
+.telaio canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity .6s; }
+.telaio canvas.su { opacity: 1; }
+
+.velo { position: absolute; inset: auto 0 0; height: 30%; pointer-events: none; background: linear-gradient(to top, rgba(6, 6, 10, .92) 0, rgba(6, 6, 10, .74) 48%, rgba(6, 6, 10, 0) 100%); }
+.testo, .velo { opacity: 0; transition: opacity .3s ease-out; }
+.testo.su, .velo.su { opacity: 1; transition: opacity .6s ease-out; }
+.testo { position: absolute; left: 0; right: 0; pointer-events: none; text-align: center; }
+.titolo { bottom: calc(100lvh - 100svh + 20px + env(safe-area-inset-bottom)); }
+.titolo h1 { white-space: nowrap; font-size: calc(var(--u) * 9.9); }
+.titolo p { margin-top: 7px; font-size: 18px; color: #f3cf96; }
+.titolo .luogo { margin-top: 8px; font-size: calc(var(--u) * 4.7); color: #fff6e6; }
+.luogo span { white-space: nowrap; }
+@media (min-aspect-ratio: 51/100) {
+  .titolo { bottom: calc(100lvh - 100svh + 11px + env(safe-area-inset-bottom)); }
+  .titolo h1 { font-size: calc(var(--u) * 9.4); }
+  .titolo .luogo { margin-top: 4px; font-size: calc(var(--u) * 4.4); }
+  .titolo p { margin-top: 4px; font-size: 16px; }
+}
+
+.piatti { top: 0; bottom: 0; text-shadow: 0 0 2px rgba(4, 5, 14, .9), 0 1px 5px rgba(4, 5, 14, .85), 0 0 16px rgba(4, 5, 14, .8); }
+.piatti h2 { position: absolute; left: 0; right: 0; margin: 0; }
+.piatti li { position: absolute; margin: 0; opacity: 0; transition: opacity .25s; }
+.piatti li.su { opacity: 1; transition: opacity .55s ease-out; }
+
+.telaio button { position: absolute; font: 400 17px/1 Marcellus, Georgia, serif; color: #fff6e6; background: none; border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: opacity .3s; }
+.razzo span { font-size: min(16px, calc(var(--u) * 4.4)); position: absolute; top: 0; white-space: nowrap; padding: 7px 11px 8px; border-radius: 17px; background: rgba(8, 9, 18, .82); }
+.telaio .torna { top: calc(14px + env(safe-area-inset-top)); left: 14px; min-height: 44px; padding: 0 18px; border-radius: 22px; background: rgba(255, 246, 230, .13); }
+.telaio [inert] { opacity: 0; pointer-events: none; }
+.telaio button:focus-visible { outline: 3px solid #f3cf96; outline-offset: 2px; }

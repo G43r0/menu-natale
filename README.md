@@ -1,8 +1,8 @@
 # Menù di Natale
 
-Il menu si cambia in `index.html`: ogni piatto è una riga `<li>...</li>`.
+Il menu di Natale si cambia in `index.html`, quello di Capodanno in `capodanno/index.html`: ogni piatto è una riga `<li>...</li>`.
 
-1. Apri `index.html` qui su GitHub e tocca la matita.
+1. Apri il file del menu qui su GitHub e tocca la matita.
 2. Cancella, cambia o copia la riga di un piatto.
 3. Salva con "Commit changes". La pagina si aggiorna da sola in qualche minuto.
 
