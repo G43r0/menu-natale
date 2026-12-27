@@ -6,15 +6,28 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#080a16">
 <title>Menù di Capodanno</title>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:url" content="https://g43r0.github.io/menu-natale/capodanno/">
+<meta property="og:title" content="Menù di Capodanno">
+<meta property="og:description" content="Ristorante all’Infernetto (ex via Lanciani)">
+<meta property="og:image" content="https://g43r0.github.io/menu-natale/capodanno/foto/anteprima.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="foto/icona-48.png" type="image/png">
+<link rel="apple-touch-icon" href="foto/icona-180.png">
 <link rel="preload" href="../font/marcellus.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="stile.css?v=2">
+<script>var primeFoto = {}; ['cassa', 'citta'].forEach(function (n) { primeFoto[n] = fetch('foto/' + n + '.webp?v=3').catch(function () { return {}; }); });</script>
+<link rel="preload" href="foto/titolo.webp?v=3" as="image">
+<link rel="stylesheet" href="stile.css?v=3">
 </head>
 <body>
 
 <!-- PER MODIFICARE IL MENU
      Ogni piatto è una riga <li>...</li>: cancellala per toglierlo, copiala per aggiungerne uno.
      Ogni piatto diventa da solo un fuoco d'artificio.
-     Il nome tra virgolette dopo data-razzo è quello scritto sul razzo e in cima ai piatti.
+     Il nome tra virgolette dopo data-razzo è quello scritto sul cartellino del razzo e in cima ai piatti.
      I razzi nella cassa sono quattro: si possono cambiare nome e piatti, non aggiungerne un quinto. -->
 <main>
 
@@ -60,6 +73,6 @@
 
 </main>
 
-<script src="fuochi.js?v=2"></script>
+<script src="fuochi.js?v=3"></script>
 </body>
 </html>
