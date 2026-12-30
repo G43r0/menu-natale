@@ -20,12 +20,13 @@
 <link rel="preload" href="../font/marcellus.woff2" as="font" type="font/woff2" crossorigin>
 <script>var primeFoto = {}; ['cassa', 'citta'].forEach(function (n) { primeFoto[n] = fetch('foto/' + n + '.webp?v=3').catch(function () { return {}; }); });</script>
 <link rel="preload" href="foto/titolo.webp?v=3" as="image">
-<link rel="stylesheet" href="stile.css?v=3">
+<link rel="stylesheet" href="stile.css?v=4">
 </head>
 <body>
 
 <!-- PER MODIFICARE IL MENU
      Ogni piatto è una riga <li>...</li>: cancellala per toglierlo, copiala per aggiungerne uno.
+     La parte tra <small> e </small> è la descrizione, scritta più piccola sotto al nome: si può mettere o togliere.
      Ogni piatto diventa da solo un fuoco d'artificio.
      Il nome tra virgolette dopo data-razzo è quello scritto sul cartellino del razzo e in cima ai piatti.
      I razzi nella cassa sono quattro: si possono cambiare nome e piatti, non aggiungerne un quinto. -->
@@ -39,40 +40,37 @@
 
   <section data-razzo="Antipasti">
     <ul>
-      <li>Gli antipasti di Donatella</li>
-      <li>Pettole fritte</li>
+      <li>Aperitivi</li>
+      <li>Fressure d’agneau <small>con erbe aromatiche su pane bruscato</small></li>
     </ul>
   </section>
 
   <section data-razzo="Primi">
     <ul>
-      <li>Risotto alla crema di scampi</li>
-      <li>Calamarata con pesce spada, gamberoni e pachino</li>
+      <li>Cannelloni ricotta e spinaci</li>
+      <li>Cannelloni noci e radicchio</li>
     </ul>
   </section>
 
   <section data-razzo="Secondi">
     <ul>
-      <li>Bruschetta ai calamari</li>
-      <li>Scampi alla brace</li>
+      <li>Roast beef di manzo</li>
+      <li>Gran fritto <small>cotolette di agnello, fettine&nbsp;di&nbsp;vitella, zucchine, mela</small></li>
       <li>Insalatina di campo</li>
     </ul>
   </section>
 
-  <section data-razzo="Frutta e dolci">
+  <section data-razzo="Dolci e brindisi">
     <ul>
       <li>Frutta</li>
-      <li>Dolci natalizi</li>
-      <li>Panettone</li>
-      <li>Torrone</li>
-      <li>Pastiera napoletana</li>
-      <li>Pirsiddi pugliesi</li>
-      <li>Mandorle zuccherate</li>
+      <li>Dolci vari</li>
+      <li>Brindisi di mezzanotte <small>con champagne</small></li>
+      <li>Cotechino e lenticchie</li>
     </ul>
   </section>
 
 </main>
 
-<script src="fuochi.js?v=3"></script>
+<script src="fuochi.js?v=4"></script>
 </body>
 </html>
